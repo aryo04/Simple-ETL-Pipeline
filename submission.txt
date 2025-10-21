@@ -1,0 +1,39 @@
+#Membuat Virtual Environmet
+py -m venv .env
+
+#Mengaktifkan VE
+.env\Scripts\activate.bat
+
+# pindahkan semua folder/file ke env
+
+# Masuk ke VE
+cd .env
+
+# Menginstall Library yang dibutuhkan
+pip install -r requirements.txt
+
+# Sebelum menjalankan main.py
+1. psql --username postgres (masuk ke postgreSQL)
+2. CREATE USER admin WITH ENCRYPTED PASSWORD '12345'; (membuat user dengan nama admin dan pw 12345)
+3. CREATE DATABASE product; (Membuat database dengan nama 'product') 
+4. (memberikan hak akses database product ke admin) 
+   - GRANT ALL ON DATABASE product TO admin; 
+   - ALTER DATABASE product OWNER TO admin;
+5. (keluar dari akun root dan masuk akun admin) psql --username admin --dbname product
+7. Jalankan main.py
+6. SELECT * FROM produk; (untuk melihat hasilnya)
+
+# Menjalankan skrip
+python main.py
+
+# Menjalankan unit test pada folder tests
+python -m pytest tests
+
+# Menjalankan test coverage pada folder tests
+coverage run -m pytest tests
+
+#Melihat presentase test
+coverage report -m
+
+# Url Google Sheets:
+https://docs.google.com/spreadsheets/d/1gkoC3eZCXTYCPWKKZouBLfjXk9b_pQVx-epwQu8jlL8/edit?usp=sharing
